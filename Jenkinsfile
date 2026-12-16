@@ -58,7 +58,7 @@ pipeline {
         // Our application compiled, tests passed, here we create the packaged version of the app
         stage('Package') {
             steps {
-                dir('Job-Sute') {
+                dir('Job-Site') {
                     // Note: we are skipping the testing here, since it was already done
                     sh 'mvn package -DskipTests'
                 }
