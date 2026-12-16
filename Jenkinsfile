@@ -64,19 +64,19 @@ pipeline {
                 }
             }
         }
+    }
 
-        /*
-            Once the steps are completed, we can tell Jenkins what build artifacts to save. On successfully completing the job,
-            we want to save the newly created Jar file. Whether or not the job succeeded, we always want to save the test report
-        */
-        post {
-            success {
-                archiveArtifacts artifacts: 'Job-Site/target/CI-CD*.jar', fingerprint: true
-            }
+    /*
+        Once the steps are completed, we can tell Jenkins what build artifacts to save. On successfully completing the job,
+        we want to save the newly created Jar file. Whether or not the job succeeded, we always want to save the test report
+    */
+    post {
+        success {
+            archiveArtifacts artifacts: 'Job-Site/target/CI-CD*.jar', fingerprint: true
+        }
 
-            always {
-                archiveArtifacts artifacts: 'Job-Site/target/reports/**', fingerprint: true
-            }
+        always {
+            archiveArtifacts artifacts: 'Job-Site/target/reports/**', fingerprint: true
         }
     }
 }
